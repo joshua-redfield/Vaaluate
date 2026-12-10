@@ -14,7 +14,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{fs, thread};
 
 /// Identifies this tool to the servers it calls (they ask API clients to do so).
-const UA: &str = "poe2-pricecheck/0.3 (personal tool)";
+const UA: &str = "Vaaluate 0.1";
 /// Root address of the official trade website and its API.
 const BASE: &str = "https://www.pathofexile.com";
 /// Maximum height (in points) of the listings table. If there are more rows than fit,
@@ -2727,7 +2727,7 @@ impl eframe::App for App {
             .show(ui, |ui| {
                 egui::ScrollArea::vertical().id_salt("page").auto_shrink([false, false]).show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        let title = if self.show_settings { "Settings" } else { "PoE2 Price Check" };
+                        let title = if self.show_settings { "Settings" } else { "Vaaluate" };
                         ui.label(RichText::new(title).size(24.0).strong().color(ACCENT));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             let label = if self.show_settings { "Back to prices" } else { "Settings" };
@@ -3291,7 +3291,7 @@ fn main() -> eframe::Result {
     };
     spawn_watchdog();
     eframe::run_native(
-        "PoE2 Price Check",
+        "Vaaluate",
         options,
         Box::new(|cc| {
             apply_theme(&cc.egui_ctx);
