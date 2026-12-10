@@ -1,6 +1,27 @@
 [package]
 name = "Vaaluate"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+# The window and drawing library. Since 0.37 the built-in fonts are opt-in, so `default_fonts`
+# is listed (without it no text is drawn). `glow` draws through OpenGL as earlier versions did;
+# the newer default is wgpu, which would pull in a much larger graphics stack. `wayland` and
+# `x11` are the two window systems on Linux.
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"], default-features = false }
+serde_json = "1"
+regex = "1"
+arboard = { version = "3", features = ["wayland-data-control"] }
+
+# Debug builds of the dependencies are very slow (egui, regex and serde_json especially);
+# optimising only the dependencies keeps `cargo run` responsive while your own code still
+# compiles quickly and keeps debug info.
+[profile.dev.package."*"]
+opt-level = 2
+
+# Smaller, faster release binary (`cargo run --release`). Linking takes a little longer.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
