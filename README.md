@@ -2,6 +2,8 @@
 
 A fast, lightweight, native Linux price-checking tool for **Path of Exile 2**, built in Rust with `eframe`/`egui`. Copy an item in-game (`Ctrl+C`), and Vaaluate automatically parses its stats, builds customizable trade queries, fetches live listings from the official PoE2 trade API, and calculates normalized price estimates using `poe.ninja` exchange rates.
 
+![Vaaluate Preview](assets/preview.png)
+
 ---
 
 ## ✨ Features
