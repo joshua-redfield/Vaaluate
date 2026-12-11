@@ -13,8 +13,13 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{fs, thread};
 
-/// Identifies this tool to the servers it calls (they ask API clients to do so).
-const UA: &str = "Vaaluate 0.1";
+/// Pull application name from Cargo.toml
+const APP_NAME: &str = env!("CARGO_PKG_NAME");
+/// Pull application version from Cargo.toml
+const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+/// Display name
+const DISPLAY_NAME: &str = "Vaaluate";
+
 /// Root address of the official trade website and its API.
 const BASE: &str = "https://www.pathofexile.com";
 /// Maximum height (in points) of the listings table. If there are more rows than fit,
@@ -362,21 +367,21 @@ fn load_leagues(client: &Client, lim: &Limiter, w: &Worker) -> Result<Vec<String
 // downloaded once and cached on disk for a week.
 
 /// Where the stat list is cached: `$XDG_CACHE_HOME` or `~/.cache`, in a
-/// `poe2-pricecheck` folder.
+/// `vaaluate` folder.
 fn cache_path() -> Option<PathBuf> {
     app_dir("XDG_CACHE_HOME", &[".cache"]).map(|d| d.join("stats.json"))
 }
 
 /// This app's folder inside a standard per-user location: the folder named by the environment
 /// variable `xdg_var` if it is set, otherwise `home_sub` inside the home folder. For example
-/// `app_dir("XDG_CONFIG_HOME", &[".config"])` gives `~/.config/poe2-pricecheck`.
+/// `app_dir("XDG_CONFIG_HOME", &[".config"])` gives `~/.config/vaaluate`.
 fn app_dir(xdg_var: &str, home_sub: &[&str]) -> Option<PathBuf> {
     let base = std::env::var_os(xdg_var).map(PathBuf::from).or_else(|| {
         let mut p = PathBuf::from(std::env::var_os("HOME")?);
         p.extend(home_sub);
         Some(p)
     })?;
-    Some(base.join("poe2-pricecheck"))
+    Some(base.join(APP_NAME.to_lowercase()))
 }
 
 /// Indexes the trade site's stat list by canonical text (see `canon`), recording each
@@ -1413,7 +1418,7 @@ fn run_search(
 }
 
 // ───────────────────────── Saved settings ─────────────────────────
-// A few preferences are remembered between runs, in `~/.config/poe2-pricecheck/settings.json`.
+// A few preferences are remembered between runs, in `~/.config/vaaluate/settings.json`.
 // The POESESSID cookie is saved too, but in a separate file (see `save_session`) so that
 // `settings.json` can be shared, for example in a bug report, without leaking it.
 
@@ -1482,7 +1487,7 @@ impl Default for Settings {
     }
 }
 
-/// Where the settings are saved: `$XDG_CONFIG_HOME` or `~/.config`, in a `poe2-pricecheck`
+/// Where the settings are saved: `$XDG_CONFIG_HOME` or `~/.config`, in a `vaaluate`
 /// folder.
 fn settings_path() -> Option<PathBuf> {
     app_dir("XDG_CONFIG_HOME", &[".config"]).map(|d| d.join("settings.json"))
@@ -1680,7 +1685,7 @@ fn parse_iso(s: &str) -> Option<u64> {
     u64::try_from(days * 86400 + h * 3600 + mi * 60 + sec).ok()
 }
 
-/// Where the history is saved: `$XDG_DATA_HOME` or `~/.local/share`, in a `poe2-pricecheck`
+/// Where the history is saved: `$XDG_DATA_HOME` or `~/.local/share`, in a `vaaluate`
 /// folder.
 fn history_path() -> Option<PathBuf> {
     app_dir("XDG_DATA_HOME", &[".local", "share"]).map(|d| d.join("history.json"))
@@ -1878,7 +1883,11 @@ impl App {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let (tx, rx) = channel();
         let worker = Worker { tx, ctx: cc.egui_ctx.clone() };
-        let client = Client::builder().user_agent(UA).build().expect("http client");
+        // Identifies this tool to the servers it calls (they ask API clients to do so).
+        let client = Client::builder()
+            .user_agent(format!("{APP_NAME}/{APP_VERSION}"))
+            .build()
+            .expect("http client");
         let lim = Arc::new(Limiter::default());
 
         // The league list and the stat list don't depend on each other, so load them at the
@@ -2727,7 +2736,7 @@ impl eframe::App for App {
             .show(ui, |ui| {
                 egui::ScrollArea::vertical().id_salt("page").auto_shrink([false, false]).show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        let title = if self.show_settings { "Settings" } else { "Vaaluate" };
+                        let title = if self.show_settings { "Settings" } else { DISPLAY_NAME };
                         ui.label(RichText::new(title).size(24.0).strong().color(ACCENT));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             let label = if self.show_settings { "Back to prices" } else { "Settings" };
@@ -3291,7 +3300,7 @@ fn main() -> eframe::Result {
     };
     spawn_watchdog();
     eframe::run_native(
-        "Vaaluate",
+        APP_NAME,
         options,
         Box::new(|cc| {
             apply_theme(&cc.egui_ctx);

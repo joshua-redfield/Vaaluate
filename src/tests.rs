@@ -1064,11 +1064,11 @@ fn default_settings_are_the_documented_ones() {
 #[test]
 fn data_folders_follow_the_home_folder_when_no_xdg_variable_is_set() {
     if let Some(home) = std::env::var_os("HOME") {
-        let expected = PathBuf::from(home).join(".cache").join("poe2-pricecheck");
+        let expected = PathBuf::from(home).join(".cache").join("vaaluate");
         assert_eq!(app_dir("POE2_TEST_VARIABLE_THAT_IS_NOT_SET", &[".cache"]), Some(expected));
     }
     let nested = app_dir("POE2_TEST_VARIABLE_THAT_IS_NOT_SET", &[".local", "share"]);
     if let Some(p) = nested {
-        assert!(p.ends_with(".local/share/poe2-pricecheck"));
+        assert!(p.ends_with(".local/share/vaaluate"));
     }
 }

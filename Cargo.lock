@@ -3,17 +3,6 @@
 version = 4
 
 [[package]]
-name = "Vaaluate"
-version = "0.1.0"
-dependencies = [
- "arboard",
- "eframe",
- "regex",
- "reqwest",
- "serde_json",
-]
-
-[[package]]
 name = "accesskit"
 version = "0.25.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2999,6 +2988,17 @@ name = "uuid"
 version = "1.29.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
+
+[[package]]
+name = "vaaluate"
+version = "0.1.0"
+dependencies = [
+ "arboard",
+ "eframe",
+ "regex",
+ "reqwest",
+ "serde_json",
+]
 
 [[package]]
 name = "vello_common"
