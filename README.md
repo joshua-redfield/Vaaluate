@@ -1,4 +1,4 @@
-# Vaaluate (PoE2 Price Check)
+# Vaaluate
 
 A fast, lightweight, native Linux price-checking tool for **Path of Exile 2**, built in Rust with `eframe`/`egui`. Copy an item in-game (`Ctrl+C`), and Vaaluate automatically parses its stats, builds customizable trade queries, fetches live listings from the official PoE2 trade API, and calculates normalized price estimates using `poe.ninja` exchange rates.
 
@@ -56,12 +56,6 @@ cargo build --release
 ./target/release/Vaaluate
 ```
 
-### Run Unit Tests
-The test suite covers item parsing, local/global stat resolution, pseudo-stat aggregation, query generation, outlier/stale price summarization, and rate-limiting logic offline:
-```bash
-cargo test
-```
-
 ---
 
 ## 📖 Usage
@@ -80,9 +74,9 @@ Vaaluate follows standard XDG base directory conventions:
 
 | Data | Default Path | Description |
 | :--- | :--- | :--- |
-| **Settings** | `~/.config/poe2-pricecheck/settings.json` | League, match mode, thresholds, UI & diagnostic preferences. |
-| **Session Cookie** | `~/.config/poe2-pricecheck/poesessid` | Optional `POESESSID` stored separately with `600` file permissions. |
-| **History** | `~/.local/share/poe2-pricecheck/history.json` | Saved recent item texts and price check results. |
-| **Stat Cache** | `~/.cache/poe2-pricecheck/stats.json` | Cached PoE2 trade stat definitions (refreshed every 7 days). |
+| **Settings** | `~/.config/vaaluate/settings.json` | League, match mode, thresholds, UI & diagnostic preferences. |
+| **Session Cookie** | `~/.config/vaaluate/poesessid` | Optional `POESESSID` stored separately with `600` file permissions. |
+| **History** | `~/.local/share/vaaluate/history.json` | Saved recent item texts and price check results. |
+| **Stat Cache** | `~/.cache/vaaluate/stats.json` | Cached PoE2 trade stat definitions (refreshed every 7 days). |
 
 > **Tip:** Set the environment variable `POE2_DEBUG=1` when launching from a terminal to print detailed stat-database matching diagnostics.
